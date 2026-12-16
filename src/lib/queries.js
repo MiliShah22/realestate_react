@@ -245,8 +245,8 @@ export const MY_LEADS_QUERY = `
 
 // ── REVIEWS ───────────────────────────────────────────────────────────────────
 export const CREATE_REVIEW_MUTATION = `
-  mutation CreateReview($input: CreateReviewInput!) {
-    createReview(input: $input) { id rating status createdAt }
+  mutation CreateReview($propertyId: ID!, $rating: Int!, $body: String!) {
+    createReview(propertyId: $propertyId, rating: $rating, body: $body) { id rating status createdAt }
   }
 `;
 
@@ -283,7 +283,7 @@ export const MY_SAVED_SEARCHES_QUERY = `
 `;
 
 export const SAVE_SEARCH_MUTATION = `
-  mutation SaveSearch($label: String!, $query: PropertyFilterInput!, $alertsEnabled: Boolean) {
+  mutation SaveSearch($label: String, $query: JSON!, $alertsEnabled: Boolean) {
     saveSearch(label: $label, query: $query, alertsEnabled: $alertsEnabled) { id label alertsEnabled }
   }
 `;

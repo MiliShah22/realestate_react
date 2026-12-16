@@ -267,7 +267,7 @@ export default function HomePage() {
           <div className="city-grid">
             {loadingCities ? (
               <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text3)', width: '100%' }}>
-                Loading cities…
+                Loading...
               </div>
             ) : cities.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text3)', width: '100%' }}>
